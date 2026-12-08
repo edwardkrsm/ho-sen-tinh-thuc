@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hồ sen tỉnh thức. · Nhật ký phản tư FLF1010</title>
+<meta name="description" content="Nhật ký phản tư học phần Trí tuệ Cảm xúc & Giao tiếp Xã hội (FLF1010): mười tuần chiêm nghiệm, ba mươi ngày biết ơn và bài tổng kết cuối khoá.">
+<meta name="theme-color" content="#F6EFE8">
+<meta property="og:title" content="hồ sen tỉnh thức. · Nhật ký phản tư FLF1010">
+<meta property="og:description" content="Mười tuần chiêm nghiệm, ba mươi ngày biết ơn và bài tổng kết cuối khoá.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 10c7 9 8 19 0 32-8-13-7-23 0-32z' fill='%23E89EB0'/%3E%3Cpath d='M32 42c-11-2-19-10-21-21 11 0 19 7 21 21zm0 0c11-2 19-10 21-21-11 0-19 7-21 21z' fill='%23F4C3CF'/%3E%3Cpath d='M12 50c9 4 31 4 40 0' stroke='%232F6B6C' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<!-- Lớp không khí: canvas cánh hoa, bụi nắng và gợn nước theo con trỏ -->
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<!-- Bộ gradient và bộ lọc màu nước dùng chung cho mọi đoá sen SVG -->
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <linearGradient id="pBack" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F6C6D1"/><stop offset=".55" stop-color="#E592A8"/><stop offset="1" stop-color="#C9637F"/></linearGradient>
+    <linearGradient id="pMid" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF1EE"/><stop offset=".5" stop-color="#F7C2CE"/><stop offset="1" stop-color="#E07D98"/></linearGradient>
+    <linearGradient id="pFront" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBF6"/><stop offset=".6" stop-color="#FBDDE3"/><stop offset="1" stop-color="#EE9EB2"/></linearGradient>
+    <radialGradient id="pPod" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#F6E3A6"/><stop offset="1" stop-color="#C9A24A"/></radialGradient>
+    <radialGradient id="pPad" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#BFD3A0"/><stop offset=".7" stop-color="#8EAF78"/><stop offset="1" stop-color="#6E9566"/></radialGradient>
+    <linearGradient id="pFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="reflMask" maskContentUnits="userSpaceOnUse"><rect x="-200" y="0" width="400" height="120" fill="url(#pFade)"/></mask>
+    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".35"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" id="brand"><span class="brand-mark" aria-hidden="true"></span><span id="brandName">hồ sen tỉnh thức.</span></a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hanh-trinh">hành trình 10 tuần</a></li>
+        <li><a href="#biet-on">30 ngày biết ơn</a></li>
+        <li><a href="#final">final reflection</a></li>
+        <li><a href="#khong-gian">về không gian này</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <button class="breath-btn" id="openBreath" type="button" aria-haspopup="dialog">
+        <span class="breath-seed" aria-hidden="true"></span><span class="breath-label">dừng lại &amp; thở</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================ HỒI I · BÌNH MINH ============================ -->
+<section class="act act-dawn hero" id="top" data-act="dawn" aria-labelledby="heroTitle">
+  <div class="hero-paint" aria-hidden="true">
+    <img class="inspo inspo-hero" id="inspoHero" alt="" decoding="async">
+    <span class="mist m1"></span><span class="mist m2"></span><span class="mist m3"></span>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <p class="hero-course" id="heroCourse"></p>
+      <p class="hero-lead" id="heroLead"></p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#hanh-trinh" id="heroCta"></a>
+        <a class="btn btn-line" href="#final">đọc bài tổng kết</a>
+      </div>
+      <dl class="author" id="heroAuthor"></dl>
+    </div>
+    <figure class="hero-lotus" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="ripples"><i></i><i></i><i></i></div>
+      <div class="lotus-holder" id="heroLotus"></div>
+      <svg class="butterfly" viewBox="-20 -14 40 28"><g class="wings"><path d="M0 0C-4-10-18-14-17-4-16 3-6 4 0 0Z" fill="#F4B9C7"/><path d="M0 0C4-10 18-14 17-4 16 3 6 4 0 0Z" fill="#F7CBD5"/><path d="M0 1C-3 6-11 11-12 5-12 2-5 1 0 1Z" fill="#EFA6B8"/><path d="M0 1C3 6 11 11 12 5 12 2 5 1 0 1Z" fill="#F3B3C3"/></g><path d="M0-5V6" stroke="#8C5A66" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <blockquote class="hero-quote">Khi mặt nước đủ tĩnh, cả bầu trời sẽ tự soi bóng xuống.</blockquote>
+    </figure>
+  </div>
+  <a class="scroll-hint" href="#khong-gian" aria-label="Cuộn xuống phần giới thiệu"><span></span></a>
+</section>
+
+<section class="act act-dawn concept" id="khong-gian" data-act="dawn" aria-labelledby="conceptTitle">
+  <div class="wrap concept-grid">
+    <div class="concept-copy">
+      <h2 class="h2" id="conceptTitle"></h2>
+      <div class="concept-text" id="conceptIntro"></div>
+    </div>
+    <ol class="stem" id="stages"></ol>
+  </div>
+</section>
+
+<!-- ============================ HỒI II · HỒ NGỌC ============================ -->
+<section class="act act-pond journey" id="hanh-trinh" data-act="pond" aria-labelledby="journeyTitle">
+  <div class="pond-paint" aria-hidden="true">
+    <img class="inspo inspo-pond" id="inspoPond" alt="" decoding="async" loading="lazy">
+    <div class="shimmer"><i></i><i></i><i></i><i></i></div>
+    <svg class="fan" viewBox="0 0 200 110"><g fill="none" stroke="currentColor" stroke-width=".7"><path d="M100 104 10 40A104 104 0 0 1 190 40Z"/><path d="M100 104 22 24M100 104 46 10M100 104 72 3M100 104V0M100 104 128 3M100 104 154 10M100 104 178 24"/><path d="M28 50A88 88 0 0 1 172 50" stroke-dasharray="2 4"/></g></svg>
+  </div>
+  <div class="wrap">
+    <header class="journey-head">
+      <div class="journey-title">
+        <div class="seal" aria-hidden="true"><span>hồ</span><span>sen</span></div>
+        <h2 class="h2" id="journeyTitle">Hành trình 10 tuần</h2>
+        <p class="lede" id="journeyLede">Mỗi tuần, một đoá sen hé thêm một chút. Bấm vào từng tuần để đọc phần chiêm nghiệm lý thuyết, cảm nhận về Book/Film Review của các nhóm và câu nói em giữ lại.</p>
+      </div>
+      <div class="journey-bloom" id="journeyBloom" aria-hidden="true"></div>
+    </header>
+    <div class="tabs-row">
+      <div class="seg" id="weekFilters" role="group" aria-label="Lọc theo module"></div>
+      <p class="count" id="weekCount" aria-live="polite"></p>
+    </div>
+    <ol class="weeks" id="weeks"></ol>
+  </div>
+</section>
+
+<!-- ============================ HỒI III · HỒ ĐÈN ============================ -->
+<section class="act act-lantern gratitude" id="biet-on" data-act="lantern" aria-labelledby="grTitle">
+  <div class="lantern-paint" aria-hidden="true">
+    <img class="inspo inspo-lantern" id="inspoLantern" alt="" decoding="async" loading="lazy">
+    <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+  </div>
+  <div class="wrap">
+    <header class="gr-head">
+      <h2 class="h2" id="grTitle">Ba mươi ngày biết ơn</h2>
+      <p class="lede" id="grIntro"></p>
+    </header>
+    <ul class="practice" id="practices" aria-label="Các thực hành tỉnh thức"></ul>
+    <div class="tabs-row">
+      <div class="seg" id="grFilters" role="group" aria-label="Lọc theo tuần"></div>
+      <label class="search">
+        <span class="sr-only">Tìm trong nhật ký biết ơn</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4" stroke-linecap="round"/></svg>
+        <input type="search" id="grSearch" placeholder="Tìm nhanh: mẹ, Nhóm 1, mưa thu" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+    <p class="count" id="grCount" aria-live="polite"></p>
+    <ol class="petals" id="grGrid"></ol>
+  </div>
+</section>
+
+<!-- bản in: toàn bộ 10 tuần (chỉ hiện khi In / Lưu PDF) -->
+<section class="print-only" id="printWeeks" aria-hidden="true"></section>
+
+<!-- ============================ HỒI IV · NẮNG MAI ============================ -->
+<section class="act act-sun final" id="final" data-act="sun" aria-labelledby="finalTitle">
+  <div class="sun-paint" aria-hidden="true"><span class="sun"></span><span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span></div>
+  <div class="wrap">
+    <header class="final-banner" id="finalBanner">
+      <img class="inspo inspo-final" id="inspoFinal" alt="" decoding="async" loading="lazy">
+      <div class="final-bloom" id="finalBloom" aria-hidden="true"></div>
+      <div class="final-head">
+        <p class="final-kicker" id="finalKicker"></p>
+        <h2 class="h2" id="finalTitle"></h2>
+      </div>
+    </header>
+    <div class="final-grid">
+      <nav class="toc" aria-label="Mục lục bài tổng kết">
+        <p class="toc-label">Mục lục</p>
+        <ol id="toc"></ol>
+      </nav>
+      <article class="essay prose" id="essay"></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="act act-sun foot" data-act="sun">
+  <div class="wrap">
+    <div class="foot-lotus" id="footLotus" aria-hidden="true"></div>
+    <p class="closing" id="footClosing"></p>
+    <p class="sign" id="footSign"></p>
+    <div class="foot-actions">
+      <a class="btn btn-line" href="#top">trở lên đầu trang</a>
+      <button class="btn btn-ink" type="button" id="printBtn">In / Lưu bản PDF</button>
+    </div>
+    <div class="foot-meta"><span id="footMeta1"></span><span id="footMeta2"></span></div>
+  </div>
+</footer>
+
+<!-- ============================ TRÌNH ĐỌC TỪNG TUẦN ============================ -->
+<div class="scrim" id="readerScrim" hidden></div>
+<aside class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden>
+  <div class="reader-top">
+    <p class="crumb" id="rCrumb"></p>
+    <div class="reader-tools">
+      <button class="icon-btn" type="button" id="rPrevTop" aria-label="Tuần trước"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="icon-btn" type="button" id="rNextTop" aria-label="Tuần sau"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="icon-btn" type="button" id="rClose" aria-label="Đóng trình đọc (ESC)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="reader-scroll" id="rScroll">
+    <header class="reader-head">
+      <div class="reader-lotus" id="rLotus" aria-hidden="true"></div>
+      <p class="reader-num" id="rNum"></p>
+      <h2 id="rTitle"></h2>
+      <p class="reader-theme" id="rTheme"></p>
+    </header>
+    <div class="reader-tabs" role="tablist" aria-label="Nội dung tuần">
+      <button class="rtab" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" type="button">Chiêm nghiệm lý thuyết &amp; trải nghiệm</button>
+      <button class="rtab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1" type="button">Cảm nhận Book/Film Review</button>
+      <button class="rtab" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1" type="button">Câu nói đọng lại</button>
+    </div>
+    <div class="rpanel" role="tabpanel" id="panel-a" aria-labelledby="tab-a"></div>
+    <div class="rpanel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" hidden></div>
+    <div class="rpanel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden></div>
+    <nav class="reader-nav" aria-label="Chuyển tuần">
+      <button type="button" id="rPrev"><small>← tuần trước</small><span></span></button>
+      <button type="button" id="rNext"><small>tuần sau →</small><span></span></button>
+    </nav>
+  </div>
+</aside>
+
+<!-- ============================ DỪNG LẠI & THỞ ============================ -->
+<div class="sanctuary" id="breath" role="dialog" aria-modal="true" aria-labelledby="bPhase" hidden>
+  <button class="icon-btn b-close" type="button" id="bClose" aria-label="Đóng (ESC)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="b-inner">
+    <div class="b-stage" aria-hidden="true">
+      <span class="b-halo"></span>
+      <span class="b-ring r1"></span><span class="b-ring r2"></span><span class="b-ring r3"></span>
+      <div class="lotus-holder" id="bLotus"></div>
+    </div>
+    <p class="b-phase" id="bPhase" aria-live="polite">Sẵn sàng</p>
+    <p class="b-count" id="bCount"></p>
+    <ol class="b-steps" aria-label="Nhịp thở">
+      <li data-step="0"><b>4</b> hít vào</li>
+      <li data-step="1"><b>4</b> giữ</li>
+      <li data-step="2"><b>6</b> thở ra</li>
+    </ol>
+    <p class="b-cycles" id="bCycles"></p>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>

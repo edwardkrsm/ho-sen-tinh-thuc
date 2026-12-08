@@ -1,0 +1,4 @@
+*.zip
+PRODUCT.md
+.DS_Store
+.claude/
