@@ -108,9 +108,8 @@
   $("#heroLead").textContent = h.lead;
   $("#heroCta").textContent = h.cta.replace("↓", "").trim();
   $("#heroAuthor").innerHTML =
-    "<dt>" + esc(m.author.trim().split(" ").pop().charAt(0)) + "</dt>" +
-    '<dd class="who">' + esc(m.author) + " · " + esc(m.cohort) + " · " + esc(m.faculty) + ", ULIS-VNU</dd>" +
-    '<dd class="meta">' + (m.studentId ? "MSV " + esc(m.studentId) + " · " : "") + "Lớp " + esc(m.classCode) + " · Giảng viên " + esc(m.lecturer) + "</dd>";
+    '<div class="who">' + esc(m.author) + " · " + esc(m.cohort) + " · " + esc(m.faculty) + ", ULIS-VNU</div>" +
+    '<div class="meta">' + (m.studentId ? "MSV " + esc(m.studentId) + " · " : "") + "Lớp " + esc(m.classCode) + " · Giảng viên " + esc(m.lecturer) + "</div>";
   $("#heroLotus").innerHTML = lotusSVG({ open: 0.94, wc: true, reflect: true, pad: true, veins: true, closed: true });
   paintImage($("#inspoHero"), atm.dawn || h.image);
 
@@ -148,15 +147,9 @@
      --------------------------------------------------------------- */
   paintImage($("#inspoPond"), atm.pond);
 
-  var bookIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>';
   var weekFilter = "all";
-  var filters = [{ id: "all", label: "Tất cả (" + D.weeks.length + ")" }].concat(D.modules.map(function (md) { return { id: md.id, label: md.filterLabel }; }));
-  $("#weekFilters").innerHTML = filters.map(function (f) {
-    return '<button type="button" data-f="' + f.id + '" aria-pressed="' + (f.id === "all") + '">' + esc(f.label) + "</button>";
-  }).join("");
-  $$("#weekFilters button").forEach(function (b) { b.addEventListener("click", function () { setWeekFilter(b.getAttribute("data-f")); }); });
 
-  function reviewText(w) { return w.review ? w.review.works.map(function (x) { return x.title; }).join(" & ") : "Chưa có review ở tuần này"; }
+  function reviewText(w) { return w.review.works.map(function (x) { return x.title; }).join(" & "); }
 
   function weekPanelHTML(w) {
     var i = weekIndex(w.num), prev = D.weeks[i - 1], next = D.weeks[i + 1];
@@ -197,17 +190,15 @@
   function renderWeeks() {
     var list = D.weeks.filter(function (w) { return weekFilter === "all" || w.module === weekFilter; });
     $("#weeks").innerHTML = list.map(function (w) {
-      var md = moduleOf(w.module);
       return '<li class="wk-item"><div class="wk" data-week="' + w.num + '" data-open="false">' +
         '<button type="button" class="wk-summary" aria-expanded="false" aria-controls="wk-panel-' + w.num + '" id="wk-sum-' + w.num + '" aria-label="Tuần ' + w.num + ": " + esc(w.title) + '">' +
-          '<span class="wk-num"><small>Tuần · ' + esc(md.short) + "</small><b>" + pad(w.num) + "</b></span>" +
-          '<span class="wk-lotus" aria-hidden="true">' + lotusSVG({ open: (w.num - 1) / 9 }) + "</span>" +
+          '<span class="wk-num"><b>' + pad(w.num) + "</b></span>" +
           '<span class="wk-head">' +
             "<span class=\"wk-title\">" + esc(w.title) + "</span>" +
             '<span class="wk-theme">' + esc(w.theme) + "</span>" +
             '<span class="wk-ex-line">' + esc(w.excerpt) + "</span>" +
           "</span>" +
-          '<span class="badge' + (w.review ? "" : " none") + '">' + bookIcon + "<span>" + esc(reviewText(w)) + "</span></span>" +
+          (w.review ? '<span class="badge"><span>' + esc(reviewText(w)) + "</span></span>" : "") +
           '<span class="wk-go" aria-hidden="true">' + chevron + "</span>" +
         "</button>" +
         '<div class="wk-panel" id="wk-panel-' + w.num + '" role="region" aria-labelledby="wk-sum-' + w.num + '" inert>' +
@@ -215,7 +206,8 @@
         "</div>" +
       "</div></li>";
     }).join("");
-    $("#weekCount").textContent = list.length + " trên " + D.weeks.length + " tuần";
+    $("#weekCount").textContent = weekFilter === "all" ? "" : list.length + " trên " + D.weeks.length + " tuần";
+    $("#weeksAll").hidden = weekFilter === "all";
     if (finePointer) $$("#weeks .wk-summary").forEach(spotlight);
     syncWeeksToggleLabel();
   }
@@ -232,9 +224,9 @@
           '<span class="pm-lotus">' + lotusSVG({ open: 0.04 + rise * 0.96, closed: true }) + "</span></span>" +
         '<b>' + pad(w.num) + "</b><span class=\"pm-title\">" + esc(w.title) + "</span></button></li>";
     }).join("") + "</ol>" +
-    '<div class="pm-mods" aria-hidden="true">' + D.modules.map(function (md) {
+    '<div class="pm-mods" id="weekFilters" role="group" aria-label="Lọc theo module">' + D.modules.map(function (md) {
       var n = D.weeks.filter(function (w) { return w.module === md.id; }).length;
-      return '<span style="grid-column:span ' + n + '"><b>' + esc(md.short) + "</b><i> · " + esc(md.name) + "</i></span>";
+      return '<button type="button" data-f="' + md.id + '" aria-pressed="false" style="grid-column:span ' + n + '"><b>' + esc(md.short) + "</b><i> " + esc(md.name) + "</i></button>";
     }).join("") + "</div>";
   function syncMap() {
     $$("#pondMap .pm").forEach(function (b) {
@@ -243,7 +235,10 @@
       b.classList.toggle("on", !!card && card.getAttribute("data-open") === "true");
     });
   }
+  $("#weeksAll").addEventListener("click", function () { setWeekFilter("all"); });
   $("#pondMap").addEventListener("click", function (e) {
+    var f = e.target.closest("[data-f]");
+    if (f) { setWeekFilter(f.getAttribute("aria-pressed") === "true" ? "all" : f.getAttribute("data-f")); return; }
     var b = e.target.closest(".pm");
     if (!b) return;
     var num = +b.getAttribute("data-week"), w = D.weeks[weekIndex(num)], r = b.querySelector(".pm-lotus").getBoundingClientRect();
@@ -522,7 +517,7 @@
   function updateBloomCount() {
     if (listView) return;
     var q = grQuery.trim(), n = Object.keys(flower.seen).length;
-    $("#grCount").textContent = q ? pool().length + " ngày khớp với \u201c" + q + "\u201d" : (n === 30 ? "Cả 30 cánh đã sáng" : "Đã thắp " + n + " trên 30 cánh");
+    $("#grCount").textContent = q ? pool().length + " ngày khớp với \u201c" + q + "\u201d" : (n === 30 ? "Cả 30 cánh đã sáng" : n ? "Đã thắp " + n + " trên 30 cánh" : "");
   }
   function openDay(day, opt) {
     opt = opt || {};
@@ -1037,7 +1032,6 @@
       gsap.fromTo("#conceptIntro .w", { opacity: 0.18 }, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: "#conceptIntro", start: "top 82%", end: "top 34%", scrub: 0.5 } });
       gsap.fromTo(".stem", { "--grow": 0 }, { "--grow": 1, ease: "none", scrollTrigger: { trigger: ".stem", start: "top 75%", end: "bottom 55%", scrub: 0.6 } });
 
-      gsap.to(".fan", { rotate: 8, yPercent: 20, ease: "none", scrollTrigger: { trigger: ".journey", start: "top bottom", end: "bottom top", scrub: true } });
       gsap.to(".inspo-pond", { yPercent: -6, ease: "none", scrollTrigger: { trigger: ".journey", start: "top bottom", end: "bottom top", scrub: true } });
 
       gsap.to(".lantern-paint .glow", { yPercent: -40, ease: "none", stagger: 0.1, scrollTrigger: { trigger: ".gratitude", start: "top bottom", end: "bottom top", scrub: true } });

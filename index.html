@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 10c7 9 8 19 0 32-8-13-7-23 0-32z' fill='%23E89EB0'/%3E%3Cpath d='M32 42c-11-2-19-10-21-21 11 0 19 7 21 21zm0 0c11-2 19-10 21-21-11 0-19 7-21 21z' fill='%23F4C3CF'/%3E%3Cpath d='M12 50c9 4 31 4 40 0' stroke='%232F6B6C' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -84,7 +84,7 @@
         <a class="btn btn-ink" href="#hanh-trinh" id="heroCta"></a>
         <a class="btn btn-line" href="#final">Đọc bài tổng kết</a>
       </div>
-      <dl class="author" id="heroAuthor"></dl>
+      <div class="author" id="heroAuthor"></div>
     </div>
     <figure class="hero-lotus" aria-hidden="true">
       <div class="halo"></div>
@@ -112,12 +112,10 @@
   <div class="pond-paint" aria-hidden="true">
     <img class="inspo inspo-pond" id="inspoPond" alt="" decoding="async" loading="lazy">
     <div class="shimmer"><i></i><i></i><i></i><i></i></div>
-    <svg class="fan" viewBox="0 0 200 110"><g fill="none" stroke="currentColor" stroke-width=".7"><path d="M100 104 10 40A104 104 0 0 1 190 40Z"/><path d="M100 104 22 24M100 104 46 10M100 104 72 3M100 104V0M100 104 128 3M100 104 154 10M100 104 178 24"/><path d="M28 50A88 88 0 0 1 172 50" stroke-dasharray="2 4"/></g></svg>
   </div>
   <div class="wrap">
     <header class="journey-head">
       <div class="journey-title">
-        <div class="seal" aria-hidden="true"><span>Hồ</span><span>Sen</span></div>
         <h2 class="h2" id="journeyTitle">Hành trình 10 tuần</h2>
         <p class="lede" id="journeyLede">Mỗi tuần, một đoá sen hé thêm một chút. Bấm vào từng tuần để đọc phần chiêm nghiệm lý thuyết, cảm nhận về Book/Film Review của các nhóm và câu nói em giữ lại.</p>
       </div>
@@ -125,10 +123,10 @@
     <!-- Mặt cắt hồ: mười đoá sen mọc từ bùn lên khỏi mặt nước, bấm để mở tuần -->
     <nav class="pondmap" id="pondMap" aria-label="Mười đoá sen, mỗi đoá một tuần"></nav>
     <div class="tabs-row">
-      <div class="seg" id="weekFilters" role="group" aria-label="Lọc theo module"></div>
       <div class="tabs-row-end">
-        <button class="link-toggle" type="button" id="weeksExpandAll" aria-pressed="false">Mở tất cả</button>
         <p class="count" id="weekCount" aria-live="polite"></p>
+        <button class="link-toggle" type="button" id="weeksAll" hidden>Xem cả 10 tuần</button>
+        <button class="link-toggle" type="button" id="weeksExpandAll" aria-pressed="false">Mở tất cả</button>
       </div>
     </div>
     <ol class="weeks" id="weeks"></ol>
@@ -155,9 +153,9 @@
       </label>
       <div class="seg" id="grWeeks" role="group" aria-label="Chọn vòng cánh theo tuần"></div>
       <div class="tabs-row-end">
-        <button class="link-toggle" type="button" id="grView">Xem dạng danh sách</button>
-        <button class="link-toggle" type="button" hidden id="grExpandAll" aria-pressed="false">Mở tất cả</button>
         <p class="count" id="grCount" aria-live="polite"></p>
+        <button class="link-toggle" type="button" hidden id="grExpandAll" aria-pressed="false">Mở tất cả</button>
+        <button class="link-toggle" type="button" id="grView">Xem dạng danh sách</button>
       </div>
     </div>
     <!-- Đoá sen 30 cánh: mỗi vòng một tuần, mỗi cánh một ngày -->
