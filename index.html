@@ -31,6 +31,11 @@
     <radialGradient id="pPod" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#F6E3A6"/><stop offset="1" stop-color="#C9A24A"/></radialGradient>
     <radialGradient id="pPad" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#BFD3A0"/><stop offset=".7" stop-color="#8EAF78"/><stop offset="1" stop-color="#6E9566"/></radialGradient>
     <linearGradient id="pFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gr1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8A0B2"/><stop offset=".55" stop-color="#FAD7DC"/><stop offset="1" stop-color="#FFF1EE"/></linearGradient>
+    <linearGradient id="gr2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B9587A"/><stop offset=".6" stop-color="#EFAEBE"/><stop offset="1" stop-color="#FBD3DA"/></linearGradient>
+    <linearGradient id="gr3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9C3F63"/><stop offset=".65" stop-color="#E28FA6"/><stop offset="1" stop-color="#F5B9C6"/></linearGradient>
+    <linearGradient id="gr4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7E2E52"/><stop offset=".68" stop-color="#D0718D"/><stop offset="1" stop-color="#EE9FB3"/></linearGradient>
+    <linearGradient id="grLit" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9637F"/><stop offset=".55" stop-color="#F3B98F"/><stop offset="1" stop-color="#FFE9B0"/></linearGradient>
     <mask id="reflMask" maskContentUnits="userSpaceOnUse"><rect x="-200" y="0" width="400" height="120" fill="url(#pFade)"/></mask>
     <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/>
@@ -111,12 +116,13 @@
   <div class="wrap">
     <header class="journey-head">
       <div class="journey-title">
-        <div class="seal" aria-hidden="true"><span>hồ</span><span>sen</span></div>
+        <div class="seal" aria-hidden="true"><span>Hồ</span><span>Sen</span></div>
         <h2 class="h2" id="journeyTitle">Hành trình 10 tuần</h2>
         <p class="lede" id="journeyLede">Mỗi tuần, một đoá sen hé thêm một chút. Bấm vào từng tuần để đọc phần chiêm nghiệm lý thuyết, cảm nhận về Book/Film Review của các nhóm và câu nói em giữ lại.</p>
       </div>
-      <div class="journey-bloom" id="journeyBloom" aria-hidden="true"></div>
     </header>
+    <!-- Mặt cắt hồ: mười đoá sen mọc từ bùn lên khỏi mặt nước, bấm để mở tuần -->
+    <nav class="pondmap" id="pondMap" aria-label="Mười đoá sen, mỗi đoá một tuần"></nav>
     <div class="tabs-row">
       <div class="seg" id="weekFilters" role="group" aria-label="Lọc theo module"></div>
       <div class="tabs-row-end">
@@ -146,12 +152,26 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4" stroke-linecap="round"/></svg>
         <input type="search" id="grSearch" placeholder="Tìm nhanh: mẹ, Nhóm 1, mưa thu" autocomplete="off" spellcheck="false">
       </label>
+      <div class="seg" id="grWeeks" role="group" aria-label="Chọn vòng cánh theo tuần"></div>
       <div class="tabs-row-end">
-        <button class="link-toggle" type="button" id="grExpandAll" aria-pressed="false">Mở tất cả</button>
+        <button class="link-toggle" type="button" id="grView">Xem dạng danh sách</button>
+        <button class="link-toggle" type="button" hidden id="grExpandAll" aria-pressed="false">Mở tất cả</button>
         <p class="count" id="grCount" aria-live="polite"></p>
       </div>
     </div>
-    <ol class="gr-groups" id="grGroups"></ol>
+    <!-- Đoá sen 30 cánh: mỗi vòng một tuần, mỗi cánh một ngày -->
+    <div class="bloom30" id="bloom30">
+      <div class="b30-flower" id="b30Flower"></div>
+      <div class="b30-side">
+        <div class="b30-card" id="b30Card" aria-live="polite"></div>
+        <div class="b30-nav">
+          <button type="button" class="b30-btn" id="b30Prev">← Ngày trước</button>
+          <button type="button" class="b30-btn b30-wind" id="b30Wind">Để gió chọn một ngày</button>
+          <button type="button" class="b30-btn" id="b30Next">Ngày sau →</button>
+        </div>
+      </div>
+    </div>
+    <ol class="gr-groups" id="grGroups" hidden></ol>
   </div>
 </section>
 
@@ -172,6 +192,7 @@
     </header>
     <div class="final-grid">
       <nav class="toc" aria-label="Mục lục bài tổng kết">
+        <div class="toc-lotus" id="tocLotus" aria-hidden="true"></div>
         <p class="toc-label">Mục lục</p>
         <ol id="toc"></ol>
       </nav>

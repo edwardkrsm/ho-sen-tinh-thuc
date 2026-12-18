@@ -67,9 +67,9 @@ window.REFLECTION_DATA = {
       `Mặt nước là hình ảnh em mượn từ bài học cuối: khi mặt hồ đủ tĩnh, cả bầu trời sẽ tự soi bóng xuống. Không gian này được làm chậm, nhiều khoảng trắng, để người đọc cũng có thể đọc chậm.`
     ],
     stages: [
-      { mark: "bùn",      title: "Hiểu mình",          text: "Module 1 · Trân quý hiện tại. Nhận diện, gọi tên và ôm ấp cảm xúc của chính mình." },
-      { mark: "thân sen", title: "Vươn qua mặt nước",  text: "Module 2 · Lắng nghe để hiểu, nhìn kỹ để thương. Thấu cảm và kết nối." },
-      { mark: "hoa",      title: "Nở trên mặt hồ",     text: "Module 3 · Hiểu sâu, thương lớn. Sống cân bằng, hoà hợp và tuỳ duyên." }
+      { mark: "Bùn",      title: "Hiểu mình",          text: "Module 1 · Trân quý hiện tại. Nhận diện, gọi tên và ôm ấp cảm xúc của chính mình." },
+      { mark: "Thân sen", title: "Vươn qua mặt nước",  text: "Module 2 · Lắng nghe để hiểu, nhìn kỹ để thương. Thấu cảm và kết nối." },
+      { mark: "Hoa",      title: "Nở trên mặt hồ",     text: "Module 3 · Hiểu sâu, thương lớn. Sống cân bằng, hoà hợp và tuỳ duyên." }
     ]
   },
 
