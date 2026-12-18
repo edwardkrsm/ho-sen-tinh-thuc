@@ -19,7 +19,7 @@ window.REFLECTION_DATA = {
      1. THÔNG TIN CHUNG
      ------------------------------------------------------------------ */
   meta: {
-    siteName: "hồ sen tỉnh thức.",
+    siteName: "Hồ sen tỉnh thức.",
     courseName: "Trí tuệ Cảm xúc & Giao tiếp Xã hội",
     courseCode: "FLF1010",
     classCode: "FLF1010-03",          // [Mã lớp môn học]
@@ -41,7 +41,7 @@ window.REFLECTION_DATA = {
     eyebrow: "Học phần Trí tuệ Cảm xúc & Giao tiếp Xã hội · FLF1010",
     titleLines: ["Trân quý hiện tại.", "Soi chiếu để nở hoa."],
     lead: `Mười tuần lý thuyết, ba mươi ngày biết ơn và một mùa thu Hà Nội. Đây là nơi em gom lại những trang viết tỉnh thức (mindful writing) của mình: những điều em đã học, đã thử, đã vấp và đã hiểu ra, để nhìn lại hành trình từ hiểu mình, đến thương người, rồi học cách đi như một dòng sông.`,
-    cta: "bước vào mặt hồ ↓",
+    cta: "Bước vào mặt hồ ↓",
     image: "./assets/inspo-1.png"
   },
 
