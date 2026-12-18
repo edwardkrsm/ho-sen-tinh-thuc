@@ -720,6 +720,7 @@
      --------------------------------------------------------------- */
   var ambient = (function () {
     var cv = $("#ambient"), ctx = cv.getContext("2d");
+    var fx = $("#fx"), base = ctx, top = fx.getContext("2d"), fxDirty = false;   /* cánh hoa tung khi bấm nằm trên nội dung, phần còn lại nằm dưới */
     var W = 0, H = 0, dpr = 1, petals = [], sparks = [], ripples = [], flecks = [], raf = 0, last = 0;
     var palettes = {
       dawn:    { petal: [236, 160, 180], petalA: 0.5,  spark: [242, 214, 150], sparkA: 0.55, ring: [45, 104, 105],  ringA: 0.22, rise: 0 },
@@ -734,6 +735,7 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fx.width = W * dpr; fx.height = H * dpr; top.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     function seed() {
       var np = W < 700 ? 10 : 20, ns = W < 700 ? 18 : 34;
@@ -785,6 +787,8 @@
         if (p.y > H + 30 || p.x > W + 30) { var n = newPetal(false); n.x = Math.random() * W * 0.9 - 40; petals[i] = n; }
         drawPetal(p, t);
       }
+      if (fxDirty) top.clearRect(0, 0, W, H);
+      fxDirty = flecks.length > 0; ctx = top;
       for (var b = flecks.length - 1; b >= 0; b--) {
         var c = flecks[b];
         c.life -= dt / c.ttl;
@@ -793,6 +797,7 @@
         c.x += (c.vx + Math.sin(c.ph + t * 0.003) * 0.3) * f; c.y += c.vy * f; c.rot += c.vr * f;
         ctx.globalAlpha = Math.min(1, c.life * 1.8); drawPetal(c, t); ctx.globalAlpha = 1;
       }
+      ctx = base;
       for (var r = ripples.length - 1; r >= 0; r--) {
         var q = ripples[r];
         q.r += 0.9 * f; q.a -= 0.008 * f;
@@ -830,7 +835,7 @@
         window.addEventListener("pointerdown", function (e) { lastRip.t = 0; onMove(e); }, { passive: true });
         raf = requestAnimationFrame(frame);
       },
-      stop: function () { cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+      stop: function () { cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); top.clearRect(0, 0, W, H); }
     };
     return api;
   })();
