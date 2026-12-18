@@ -539,6 +539,150 @@ window.REFLECTION_DATA = {
   ],
 
   /* ------------------------------------------------------------------
+     7b. FINAL PITCH · "Hành trình ra biển lớn" (bài tập nhóm cuối khoá)
+     Mỗi nhóm là một nụ sen. Điền title, summary hoặc bất kỳ mục nội dung
+     nào là nụ tự nở và bấm đọc được; mục nào để trống sẽ tự ẩn.
+     Thêm nhóm: chép thêm một khối { ... }. Bớt nhóm: xoá khối đó.
+     Muốn ẩn cả phần này: đổi show thành false.
+
+       title       : tên bài pitch
+       topic       : chủ đề khoá học nhóm chọn, vd "Tình thương đích thực"
+       members     : thành viên, vd "Gia Linh, ..." (trang công khai, hỏi các bạn trước)
+       date        : ngày trình bày, vd "30/11/2026"
+       summary     : một câu giới thiệu
+       image       : ảnh chính, vd "./assets/pitch-nhom-1.jpg"
+       idea        : ý tưởng & kế hoạch vận dụng
+       connection  : kết nối với nội dung khoá học
+       sources     : liên hệ từ sách, phim tham khảo
+       gallery     : ảnh, vd [{ img: "./assets/pitch-1a.jpg", caption: "..." }]
+       report      : báo cáo quá trình làm việc nhóm (không đăng điểm đánh giá chéo)
+       reflection  : điều em đọng lại
+       links       : vd [{ label: "Xem slide", url: "https://..." }]
+     idea, connection, sources, report, reflection viết như các tuần:
+       [ `Đoạn văn`, { h: "Tiêu đề nhỏ" }, { list: ["ý 1", "ý 2"] } ]
+     ------------------------------------------------------------------ */
+  finalPitch: {
+    show: true,
+    title: "Final Pitch: Hành trình ra biển lớn",
+    intro: "Bài tập cuối khoá của các nhóm: chọn một chủ đề trong khoá học, chia sẻ những chiêm nghiệm và kế hoạch vận dụng vào cuộc sống và học tập.",
+    waiting: "Nội dung các bài pitch sẽ sớm được cập nhật.",
+    pitches: [
+      {
+        group: "Nhóm 1",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      },
+      {
+        group: "Nhóm 2",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      },
+      {
+        group: "Nhóm 3",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      },
+      {
+        group: "Nhóm 4",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      },
+      {
+        group: "Nhóm 5",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      },
+      {
+        group: "Nhóm 6",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      },
+      {
+        group: "Nhóm 7",
+        title: "",
+        topic: "",
+        members: "",
+        date: "",
+        summary: "",
+        image: "",
+        idea: [],
+        connection: [],
+        sources: [],
+        gallery: [],
+        report: [],
+        reflection: [],
+        links: []
+      }
+    ]
+  },
+
+  /* ------------------------------------------------------------------
      8. FINAL REFLECTION (long-form)
      ------------------------------------------------------------------ */
   finalReflection: {

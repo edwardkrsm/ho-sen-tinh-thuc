@@ -626,6 +626,67 @@
 
 
   /* ---------------------------------------------------------------
+     5c. Final Pitch: nhóm chưa có nội dung là nụ, có nội dung thì nở
+     --------------------------------------------------------------- */
+  var P = D.finalPitch, pitchOn = !!(P && P.show && P.pitches && P.pitches.length);
+  var pitchParts = [["idea", "Ý tưởng & kế hoạch vận dụng"], ["connection", "Kết nối với khoá học"], ["sources", "Từ sách và phim"], ["gallery", "Sản phẩm & hình ảnh"], ["report", "Quá trình làm việc nhóm"], ["reflection", "Điều em đọng lại"]];
+  function has(v) { return !!(v && v.length); }
+  function pitchReady(p) { return has(p.title) || has(p.summary) || has(p.image) || has(p.links) || pitchParts.some(function (k) { return has(p[k[0]]); }); }
+  function openPitch(i, scroll) {
+    var p = pitchOn && P.pitches[i];
+    if (!p || !pitchReady(p)) return;
+    var btns = $$("#pitchRow .pt-bud"), now = btns[i].getAttribute("aria-expanded") !== "true" || scroll;
+    btns.forEach(function (b, k) { b.setAttribute("aria-expanded", String(now && k === i)); });
+    $$("#pitchBody .pt-art").forEach(function (a) { a.hidden = !(now && +a.getAttribute("data-i") === i); });
+    if (now) {
+      history.replaceState(null, "", "#pitch-" + (i + 1));
+      var r = btns[i].querySelector("svg").getBoundingClientRect();
+      ambient.burst(r.left + r.width / 2, r.top + r.height / 2, 8);
+      if (scroll) $("#pitch-" + (i + 1)).scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+    } else if (location.hash === "#pitch-" + (i + 1)) history.replaceState(null, "", location.pathname + location.search);
+    refreshScroll();
+  }
+  (function buildPitch() {
+    if (!pitchOn) {
+      $("#final-pitch").remove();
+      var link = $('#navLinks a[href="#final-pitch"]'); link.parentNode.remove();
+      return;
+    }
+    var ready = P.pitches.filter(pitchReady).length;
+    $("#pitchTitle").textContent = P.title;
+    $("#pitchIntro").textContent = P.intro;
+    $("#pitchHint").textContent = ready ? "Chạm vào một đoá sen đã nở để đọc bài pitch." : P.waiting;
+    $("#final-pitch").classList.toggle("no-pitch", !ready);
+    $("#pitchRow").innerHTML = P.pitches.map(function (p, i) {
+      var ok = pitchReady(p);
+      return '<li><button type="button" class="pt-bud' + (ok ? " ready" : "") + '" data-i="' + i + '"' + (ok ? ' aria-expanded="false" aria-controls="pitch-' + (i + 1) + '"' : " disabled") + ">" +
+        '<span class="pt-lotus" aria-hidden="true">' + lotusSVG({ open: ok ? 1 : 0.05, stem: true, closed: ok }) + "</span>" +
+        "<b>" + esc(p.group) + "</b>" + (p.title ? "<span>" + esc(p.title) + "</span>" : ok ? "" : '<span class="sr-only">Chưa có nội dung</span>') + "</button></li>";
+    }).join("");
+    $("#pitchBody").innerHTML = P.pitches.map(function (p, i) {
+      if (!pitchReady(p)) return "";
+      var meta = [["Chủ đề", p.topic], ["Thành viên", p.members], ["Ngày trình bày", p.date]].filter(function (x) { return has(x[1]); });
+      return '<article class="pt-art prose" id="pitch-' + (i + 1) + '" data-i="' + i + '" hidden><h3>' + esc(p.group) + (p.title ? ": " + esc(p.title) : "") + "</h3>" +
+        (p.summary ? '<p class="pt-sum">' + p.summary + "</p>" : "") +
+        (meta.length ? '<dl class="pt-meta">' + meta.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" : "") +
+        (p.image ? figure({ img: p.image, caption: "" }) : "") +
+        pitchParts.map(function (k) {
+          var v = p[k[0]];
+          return has(v) ? '<section class="pt-part"><h4>' + esc(k[1]) + "</h4>" + (k[0] === "gallery" ? blocks([{ gallery: v }]) : blocks(v)) + "</section>" : "";
+        }).join("") +
+        (has(p.links) ? '<p class="pt-links">' + p.links.map(function (l) { return '<a class="btn btn-line" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>"; }).join("") + "</p>" : "") +
+      "</article>";
+    }).join("");
+    $("#pitchRow").addEventListener("click", function (e) {
+      var b = e.target.closest(".pt-bud.ready");
+      if (b) openPitch(+b.getAttribute("data-i"));
+    });
+    onceVisible($("#pitchRow"), 0.3, function (el) {
+      $$(".lotus.closed", el).forEach(function (s, i) { setTimeout(function () { s.classList.remove("closed"); }, reduce.matches ? 0 : i * 160); });
+    });
+  })();
+
+  /* ---------------------------------------------------------------
      6. Bài tổng kết — bốn phần, mỗi phần một mục gập mở
      --------------------------------------------------------------- */
   var F = D.finalReflection;
@@ -870,13 +931,13 @@
   });
 
   if ("IntersectionObserver" in window) {
-    var navMap = { "hanh-trinh": 1, "biet-on": 1, "final": 1, "khong-gian": 1 };
+    var navMap = { "hanh-trinh": 1, "biet-on": 1, "final-pitch": 1, "final": 1, "khong-gian": 1 };
     var secIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) $$("#navLinks a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(navMap).forEach(function (id) { secIO.observe(document.getElementById(id)); });
+    Object.keys(navMap).forEach(function (id) { var s = document.getElementById(id); if (s) secIO.observe(s); });
     var tocIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) $$("#toc a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-toc") === e.target.id); });
@@ -986,6 +1047,8 @@
       if (card) { setWeekOpen(card, true); syncWeeksToggleLabel(); setTimeout(function () { card.scrollIntoView({ behavior: "auto", block: "start" }); }, 60); }
       return;
     }
+    var mp = h.match(/^pitch-(\d+)$/);
+    if (mp) { openPitch(+mp[1] - 1, true); return; }
     openFrSection(h, true);
   }
   window.addEventListener("hashchange", fromHash);
