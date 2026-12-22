@@ -41,20 +41,7 @@ window.REFLECTION_DATA = {
     eyebrow: "Học phần Trí tuệ Cảm xúc & Giao tiếp Xã hội · FLF1010",
     titleLines: ["Trân quý hiện tại.", "Soi chiếu để nở hoa."],
     lead: `Mười tuần lý thuyết, ba mươi ngày biết ơn và một mùa thu Hà Nội. Đây là nơi em gom lại những trang viết tỉnh thức (mindful writing) của mình: những điều em đã học, đã thử, đã vấp và đã hiểu ra, để nhìn lại hành trình từ hiểu mình, đến thương người, rồi học cách đi như một dòng sông.`,
-    cta: "Bước vào mặt hồ ↓",
-    image: "./assets/inspo-1.png"
-  },
-
-  /* ------------------------------------------------------------------
-     2b. ẢNH CẢM HỨNG CHO BỐN HỒI
-     Lưu 4 ảnh tham khảo vào thư mục assets với đúng tên dưới đây.
-     Chưa có ảnh thì trang tự dùng tranh sen SVG và nền màu nước.
-     ------------------------------------------------------------------ */
-  atmosphere: {
-    dawn:    "./assets/inspo-1.png",  // Hồi I · hero: sen hồng, hào quang xanh lá non
-    pond:    "./assets/inspo-2.png",  // Hồi II · hồ sen xanh ngọc
-    lantern: "./assets/inspo-3.png",  // Hồi III · ảnh ghép rồng, quạt, hoa (mờ nhẹ phía sau)
-    sun:     "./assets/inspo-4.png"   // Hồi IV · sen hồng toả nắng (banner tổng kết)
+    cta: "Bước vào mặt hồ ↓"
   },
 
   /* ------------------------------------------------------------------
@@ -77,9 +64,9 @@ window.REFLECTION_DATA = {
      4. BA MODULE (theo đề cương học phần)
      ------------------------------------------------------------------ */
   modules: [
-    { id: "m1", short: "Module 1", name: "Trân quý hiện tại",          sub: "Nhận diện bản thân",          weeks: "T1-T4",  filterLabel: "Module 1: Trân quý hiện tại (T1-T4)",     image: "./assets/inspo-2.png" },
-    { id: "m2", short: "Module 2", name: "Lắng nghe & Thấu cảm",        sub: "Lắng nghe để hiểu, nhìn kỹ để thương", weeks: "T5-T7", filterLabel: "Module 2: Lắng nghe & Thấu cảm (T5-T7)", image: "./assets/inspo-3.png" },
-    { id: "m3", short: "Module 3", name: "Hiểu sâu, thương lớn",        sub: "Sống cân bằng và hoà hợp",    weeks: "T8-T10", filterLabel: "Module 3: Hiểu sâu, thương lớn (T8-T10)", image: "./assets/inspo-4.png" }
+    { id: "m1", short: "Module 1", name: "Trân quý hiện tại",          sub: "Nhận diện bản thân",          weeks: "T1-T4",  filterLabel: "Module 1: Trân quý hiện tại (T1-T4)" },
+    { id: "m2", short: "Module 2", name: "Lắng nghe & Thấu cảm",        sub: "Lắng nghe để hiểu, nhìn kỹ để thương", weeks: "T5-T7", filterLabel: "Module 2: Lắng nghe & Thấu cảm (T5-T7)" },
+    { id: "m3", short: "Module 3", name: "Hiểu sâu, thương lớn",        sub: "Sống cân bằng và hoà hợp",    weeks: "T8-T10", filterLabel: "Module 3: Hiểu sâu, thương lớn (T8-T10)" }
   ],
 
   /* ------------------------------------------------------------------
@@ -539,145 +526,163 @@ window.REFLECTION_DATA = {
   ],
 
   /* ------------------------------------------------------------------
-     7b. FINAL PITCH · "Hành trình ra biển lớn" (bài tập nhóm cuối khoá)
-     Mỗi nhóm là một nụ sen. Điền title, summary hoặc bất kỳ mục nội dung
-     nào là nụ tự nở và bấm đọc được; mục nào để trống sẽ tự ẩn.
-     Thêm nhóm: chép thêm một khối { ... }. Bớt nhóm: xoá khối đó.
+     7b. FINAL PITCH · 11 nhóm lớp FLF1010-03
+     Mỗi nhóm là một hoa đăng trên hồ và một mục gập mở bên dưới.
      Muốn ẩn cả phần này: đổi show thành false.
 
-       title       : tên bài pitch
-       topic       : chủ đề khoá học nhóm chọn, vd "Tình thương đích thực"
-       members     : thành viên, vd "Gia Linh, ..." (trang công khai, hỏi các bạn trước)
-       date        : ngày trình bày, vd "30/11/2026"
-       summary     : một câu giới thiệu
-       image       : ảnh chính, vd "./assets/pitch-nhom-1.jpg"
-       idea        : ý tưởng & kế hoạch vận dụng
-       connection  : kết nối với nội dung khoá học
-       sources     : liên hệ từ sách, phim tham khảo
-       gallery     : ảnh, vd [{ img: "./assets/pitch-1a.jpg", caption: "..." }]
-       report      : báo cáo quá trình làm việc nhóm (không đăng điểm đánh giá chéo)
-       reflection  : điều em đọng lại
-       links       : vd [{ label: "Xem slide", url: "https://..." }]
-     idea, connection, sources, report, reflection viết như các tuần:
-       [ `Đoạn văn`, { h: "Tiêu đề nhỏ" }, { list: ["ý 1", "ý 2"] } ]
+       group   : tên nhóm
+       title   : tên dự án
+       accent  : màu hoa đăng, lấy từ sản phẩm của nhóm
+       blocks  : nội dung, theo đúng thứ tự trong bài viết gốc
+                 `Đoạn văn`
+                 { figs: [{ img: "./assets/pitch/ten-anh.webp", w: rộng, h: cao }],
+                   caption: "chú thích chung cho các ảnh trong nhóm" }
      ------------------------------------------------------------------ */
   finalPitch: {
     show: true,
     title: "Final Pitch: Hành trình ra biển lớn",
+    heading: "Tổng hợp chiêm nghiệm về dự án Final Pitch của 11 nhóm",
     intro: "Bài tập cuối khoá của các nhóm: chọn một chủ đề trong khoá học, chia sẻ những chiêm nghiệm và kế hoạch vận dụng vào cuộc sống và học tập.",
-    waiting: "Nội dung các bài pitch sẽ sớm được cập nhật.",
     pitches: [
       {
         group: "Nhóm 1",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "Boardgame “Hệ Mặt Trời Cảm Xúc”",
+        accent: "#A98BE8",
+        blocks: [
+          `Nhìn lại quá trình thực hiện sản phẩm Final Pitch boardgame <strong>“Hệ Mặt Trời Cảm Xúc”</strong> cùng các thành viên nhóm 1, em nhận ra rằng việc tạo ra một trò chơi không đơn thuần là nghĩ ra ý tưởng thú vị hay thiết kế một sản phẩm đẹp mắt, mà còn là quá trình liên tục cân nhắc xem làm thế nào để truyền tải được thông điệp mình mong muốn đến người chơi. Ban đầu, nhóm lựa chọn phát triển trò chơi dựa trên cơ chế quen thuộc của Cờ tỷ phú, nhưng càng đi sâu vào quá trình thiết kế, em càng nhận ra việc đưa những kiến thức về trí tuệ cảm xúc và giao tiếp xã hội vào một boardgame có tính giải trí là điều không hề đơn giản. Nhóm phải suy nghĩ rất nhiều về cách xây dựng các hành tinh, thẻ tình huống và câu hỏi chiêm nghiệm sao cho người chơi không cảm thấy mình đang học một bài học lý thuyết, mà thực sự được trải nghiệm, suy nghĩ và nhìn nhận lại bản thân.`,
+          { figs: [
+            { img: "./assets/pitch/nhom-01-1.webp", w: 1800, h: 1350 }
+          ], caption: "Sản phẩm Boardgame “Hệ Mặt Trời Cảm Xúc” của nhóm em (nhóm 1)." },
+          `Một trong những điều em thấy khó khăn nhất là tìm được sự cân bằng giữa tính giải trí và chiều sâu nội dung. Bởi cảm xúc vốn là một chủ đề khá trừu tượng và mang tính cá nhân, nên không phải tình huống nào cũng có một đáp án đúng hoặc sai tuyệt đối. Nhóm cần cân nhắc cách đặt câu hỏi, xây dựng tình huống và hướng dẫn người chơi phản hồi sao cho vừa dễ hiểu, vừa không áp đặt cách nhìn nhận cảm xúc của bất kỳ ai. Qua quá trình xây dựng luật chơi, hoàn thiện các thẻ nội dung và Playtest, em nhận ra rằng một cơ chế dù nghe có vẻ hợp lý trên lý thuyết vẫn có thể chưa thực sự phù hợp khi đưa vào trải nghiệm thực tế. Những phản hồi từ quá trình chơi thử giúp nhóm nhìn ra các điểm chưa hợp lý và hiểu rằng việc điều chỉnh, thậm chí thay đổi những ý tưởng ban đầu, là một phần rất cần thiết để sản phẩm ngày càng hoàn thiện.`,
+          `Sau cùng, điều em nhận được từ dự án không chỉ là kinh nghiệm thiết kế một boardgame, mà còn là cơ hội để hiểu sâu hơn về chính chủ đề mà nhóm đang nghiên cứu. Khi tạo ra một trò chơi khuyến khích mọi người nhận diện cảm xúc, lắng nghe và thấu hiểu người khác, em cũng có dịp nhìn lại cách bản thân tiếp nhận cảm xúc và giao tiếp trong cuộc sống hằng ngày. Em nhận ra rằng đôi khi điều quan trọng không phải là vội vàng đưa ra lời khuyên hay phán xét một hành động, mà là dành thời gian tìm hiểu điều gì thực sự đang diễn ra bên trong mỗi người. Có lẽ đây cũng chính là giá trị lớn nhất mà em mong muốn <strong>“Hệ Mặt Trời Cảm Xúc”</strong> có thể mang lại: không chỉ là một trò chơi để mọi người cùng vui, mà còn là một không gian đủ thoải mái để mỗi người được chia sẻ, được lắng nghe và hiểu nhau hơn.`
+        ]
       },
       {
         group: "Nhóm 2",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "“Feeloria” - Trạm cảm xúc",
+        accent: "#F08FB0",
+        blocks: [
+          `Qua phần trình bày Final Pitch của nhóm 2, em cảm nhận được ý nghĩa của dự án “Phía sau nụ cười - Khi mạnh mẽ không còn là lựa chọn”. Em đặc biệt ấn tượng với ý tưởng xây dựng <strong>FEELORIA</strong> như một không gian để mọi người có thể tự do chia sẻ những cảm xúc, tâm tư mà đôi khi họ chưa biết bày tỏ cùng ai. Điều khiến em suy nghĩ là trong cuộc sống, chúng ta thường quen với việc phải tỏ ra vui vẻ, mạnh mẽ và che giấu những khó khăn của bản thân. Tuy nhiên, không phải lúc nào mạnh mẽ cũng là lựa chọn duy nhất.`,
+          `Em nghĩ rằng dự án đã gửi gắm một thông điệp rất nhân văn: mỗi người đều có quyền được yếu lòng, được bộc lộ những cảm xúc không hoàn hảo mà không cần cảm thấy có lỗi hay xấu hổ. Đây cũng là lời nhắc nhở em nên quan tâm nhiều hơn đến những cảm xúc phía sau nụ cười của những người xung quanh.`,
+          { figs: [
+            { img: "./assets/pitch/nhom-02-1.webp", w: 964, h: 877 }
+          ], caption: "Giao diện Google Form dự án “FEELORIA”." }
+        ]
       },
       {
         group: "Nhóm 3",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "Website “Khu Vườn Cảm Xúc”",
+        accent: "#7DB47C",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-03-1.webp", w: 1377, h: 865 }
+          ], caption: "Giao diện website “Khu Vườn Cảm Xúc” của nhóm 3." },
+          `Qua phần trình bày của nhóm 3, em khá ấn tượng với dự án website <strong>“Khu Vườn Cảm Xúc”</strong> không chỉ bởi giao diện màu sắc vô cùng “chữa lành” mà còn ấn tượng với cách nhóm sử dụng hình ảnh khu vườn để truyền tải thông điệp về việc chăm sóc sức khỏe cảm xúc.`,
+          `Em đặc biệt thích ý tưởng không phân chia cảm xúc thành tích cực hay tiêu cực, mà xem mỗi cảm xúc đều có giá trị và xứng đáng được đón nhận. Bên cạnh đó, việc lồng ghép các phương pháp tâm lý như <em>Stop - Breathe - Notice - Reflect - Respond</em> vào những hoạt động gần gũi giúp kiến thức trở nên dễ tiếp cận và có tính ứng dụng hơn trong cuộc sống. Qua dự án, em nhận ra rằng chăm sóc cảm xúc không nhất thiết phải bắt đầu từ những điều lớn lao, mà đôi khi chỉ cần dành một chút thời gian mỗi ngày để nhận diện và thấu hiểu bản thân.`
+        ]
       },
       {
         group: "Nhóm 4",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "Website “The Inner Mirror”",
+        accent: "#A78BD6",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-04-1.webp", w: 1354, h: 723 }
+          ], caption: "Giao diện website “The Inner Mirror” của nhóm 4." },
+          `Qua phần trình bày của nhóm 4, em khá ấn tượng với dự án <strong>“The Inner Mirror”</strong> và ý tưởng sử dụng bộ bài Tarot làm nguồn cảm hứng để khơi gợi sự khám phá bản thân. Em thích cách nhóm không hướng đến việc đưa ra những câu trả lời đúng sai hay lời khuyên có sẵn, mà sử dụng các hình ảnh biểu tượng và câu hỏi để mở ra những cuộc trò chuyện giữa hai người. Điều này khiến em nhận ra rằng đôi khi, chúng ta không thực sự thiếu câu trả lời cho những vấn đề của mình, mà chỉ thiếu một cơ hội để nhìn nhận bản thân từ những góc độ khác nhau. Em cũng đánh giá cao việc nhóm chú trọng đến sự riêng tư và không gian chia sẻ không phán xét, bởi đây là những yếu tố quan trọng để mỗi người cảm thấy thoải mái khi bộc lộ suy nghĩ thật của mình.`
+        ]
       },
       {
         group: "Nhóm 5",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "Sổ tay SOULSPACE",
+        accent: "#7FB4EC",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-05-1.webp", w: 598, h: 778 },
+            { img: "./assets/pitch/nhom-05-2.webp", w: 598, h: 780 },
+            { img: "./assets/pitch/nhom-05-3.webp", w: 597, h: 780 }
+          ], caption: "03 trang đầu tiên của sổ tay SOULSPACE của nhóm 5." },
+          `Qua phần trình bày của nhóm 5, em khá ấn tượng với dự án <strong>“U-LISten - SOULSPACE”</strong>, đặc biệt là cách nhóm xây dựng một cuốn sổ tay chăm sóc bản thân dành riêng cho sinh viên ULIS. Em cảm thấy thông điệp “Come back to yourself” rất gần gũi, bởi giữa những áp lực học tập, deadline và các hoạt động thường ngày, chúng ta đôi khi dễ quên mất việc quan tâm đến chính mình. Em cũng thích cách nhóm chia hành trình thành 5 ngày với những hoạt động nhỏ về chánh niệm và quản trị cảm xúc, giúp việc chăm sóc bản thân trở nên đơn giản và dễ thực hiện hơn. Qua dự án, em nhận ra rằng self-care không nhất thiết phải là những điều lớn lao hay tốn nhiều thời gian, mà đôi khi chỉ cần dành vài phút để dừng lại, nhìn nhận cảm xúc và lắng nghe những gì bản thân thực sự cần.`
+        ]
       },
       {
         group: "Nhóm 6",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "Website “Can This Love Be Translated?”",
+        accent: "#D0566A",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-06-1.webp", w: 1459, h: 844 }
+          ], caption: "Giao diện chính của website “Can This Love Be Translated?”." },
+          { figs: [
+            { img: "./assets/pitch/nhom-06-2.webp", w: 1275, h: 1700 },
+            { img: "./assets/pitch/nhom-06-3.webp", w: 1275, h: 1700 }
+          ], caption: "Hình ảnh bộ card giao tiếp giữa cha mẹ và con cái của nhóm 6." },
+          `Qua phần trình bày của nhóm 6, em đặc biệt ấn tượng với dự án <strong>“Can This Love Be Translated?”</strong> lấy cảm hứng từ bộ phim Hàn Quốc cùng tên. Không chỉ sở hữu giao diện website đẹp mắt, tinh tế, dự án còn khai thác một chủ đề rất gần gũi và ý nghĩa về việc thu hẹp khoảng cách giữa cha mẹ và con cái. Em thích cách nhóm tiếp cận những mâu thuẫn trong gia đình dưới góc nhìn về sự khác biệt trong ngôn ngữ thể hiện tình yêu thương. Qua đó, em nhận ra rằng đôi khi, cha mẹ và con cái đều dành cho nhau sự quan tâm nhưng lại không thể hiểu được cách đối phương thể hiện tình cảm.`,
+          `Theo em, đây là một phần Final Pitch khá thành công khi kết hợp hài hòa giữa ý tưởng sáng tạo, hình thức trình bày và giá trị thực tiễn của sản phẩm, để lại rất nhiều ấn tượng trong cả cô và cả lớp buổi sáng hôm đó.`
+        ]
       },
       {
         group: "Nhóm 7",
-        title: "",
-        topic: "",
-        members: "",
-        date: "",
-        summary: "",
-        image: "",
-        idea: [],
-        connection: [],
-        sources: [],
-        gallery: [],
-        report: [],
-        reflection: [],
-        links: []
+        title: "Website “Forgiveness Awareness”",
+        accent: "#9C82E0",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-07-1.webp", w: 1800, h: 847 }
+          ], caption: "Giao diện chính của website “Forgiveness Awareness”." },
+          `Qua phần trình bày của nhóm 7, em khá ấn tượng với dự án <strong>“Forgiveness Awareness”</strong>, đặc biệt là giao diện website được thiết kế với tông màu tím pastel nhẹ nhàng, kết hợp cùng hình ảnh minh họa và âm nhạc du dương tạo cảm giác thư giãn, chữa lành.`,
+          `Em cũng thích cách nhóm xây dựng hành trình trải nghiệm thông qua các hoạt động như gương cảm xúc, thực hành hít thở, viết thư không gửi hay bức tường buông bỏ. Những hoạt động này giúp người dùng không chỉ tiếp nhận kiến thức mà còn có cơ hội nhìn lại những tổn thương của bản thân. Điều khiến em suy nghĩ nhiều nhất là thông điệp tha thứ không đồng nghĩa với việc quên đi những gì đã xảy ra, mà là học cách giải phóng bản thân khỏi những cảm xúc tiêu cực trong quá khứ, để nó <em>không còn điều khiển hiện tại</em> của mình.`
+        ]
+      },
+      {
+        group: "Nhóm 8",
+        title: "Nhật ký digital",
+        accent: "#EE9FD6",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-08-1.webp", w: 570, h: 771 },
+            { img: "./assets/pitch/nhom-08-2.webp", w: 976, h: 847 },
+            { img: "./assets/pitch/nhom-08-3.webp", w: 1098, h: 720 }
+          ], caption: "Giao diện Nhật ký digital của nhóm 8." },
+          `Qua phần trình bày của nhóm 8, em khá thích ý tưởng xây dựng một cuốn <strong>nhật ký điện tử</strong> với tông màu hồng tím pastel nhẹ nhàng và giao diện mô phỏng một cuốn sổ tay. Những chi tiết như bìa sổ có thể chạm để mở, cách lật từng trang hay thêm ảnh vào nhật ký khiến em có cảm giác đây là một cuốn sổ dành riêng cho mình. Em cũng ấn tượng với các tính năng như <em>Hũ động viên</em>, <em>Thư gửi tương lai</em> và <em>Thử thách 30 ngày</em>. Mỗi tính năng mang đến một cách khác nhau để người dùng ghi lại cảm xúc, tự động viên và duy trì những thói quen chăm sóc bản thân. Điều em tâm đắc là nhóm đã biến việc viết nhật ký thành một hoạt động gần gũi, dễ bắt đầu ngay cả trong những ngày tinh thần không tốt.`
+        ]
+      },
+      {
+        group: "Nhóm 9",
+        title: "Website “The Growth Journey”",
+        accent: "#EFBE62",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-09-1.webp", w: 1800, h: 535 }
+          ], caption: "Giao diện chính của website “The Growth Journey”." },
+          `Qua phần trình bày của nhóm 9, em khá ấn tượng với dự án <strong>“The Growth Journey”</strong> về chủ đề chuyển hóa áp lực thành sự trưởng thành. Em đặc biệt thích cách nhóm sử dụng hình ảnh chiếc bình Kintsugi với những vết nứt được hàn lại bằng ánh vàng để thể hiện hành trình trưởng thành sau những tổn thương. Bên cạnh đó, việc kết hợp các hoạt động nhận diện cảm xúc, chuyển hóa áp lực và thử thách 21 ngày giúp người dùng từng bước thay đổi cách nhìn nhận những khó khăn của bản thân. Qua dự án, em nhận ra rằng những giai đoạn khủng hoảng không nhất thiết chỉ mang ý nghĩa tiêu cực mà còn có thể trở thành cơ hội để mỗi người hiểu mình hơn và trưởng thành hơn.`
+        ]
+      },
+      {
+        group: "Nhóm 10",
+        title: "Chạm bản đồ - Chạm trái tim",
+        accent: "#63BF9E",
+        blocks: [
+          { figs: [
+            { img: "./assets/pitch/nhom-10-1.webp", w: 879, h: 490 },
+            { img: "./assets/pitch/nhom-10-2.webp", w: 870, h: 495 }
+          ], caption: "Slide trình bày về Bản đồ “Chạm trái tim”." },
+          `Qua phần trình bày của nhóm, em khá ấn tượng với cách nhóm xây dựng tấm <strong>bản đồ “Chạm trái tim”</strong> nhằm rèn luyện khả năng lắng nghe và thấu cảm. Về hình thức, em rất thích thiết kế như một bản đồ khám phá với ba vùng màu xanh lá, hồng và vàng, tương ứng với ba ý nghĩa: <em>bày tỏ nỗi lòng</em>, <em>thông cảm và lắng nghe</em>, <em>thấu hiểu lẫn nhau</em>. Hình ảnh minh họa sinh động, màu sắc tươi sáng cùng các ô trái tim và ô bốc bài tạo cảm giác gần gũi, thú vị và khuyến khích người chơi tham gia.`,
+          `Về nội dung, em đặc biệt tâm đắc với việc nhóm đề cao tinh thần đồng hành thay vì sự hơn thua. Thông qua trò chơi, người chơi có cơ hội thực hành lắng nghe mà không vội phán xét, ngắt lời hay đưa ra lời khuyên. Em nhận thấy đây là những kỹ năng tưởng chừng đơn giản nhưng lại không dễ thực hiện trong giao tiếp hằng ngày. Dự án giúp em hiểu rằng đôi khi, để thấu hiểu một người, chúng ta không cần phải tìm cách giải quyết vấn đề thay họ mà chỉ cần kiên nhẫn lắng nghe và tôn trọng cảm xúc của họ.`
+        ]
+      },
+      {
+        group: "Nhóm 11",
+        title: "Website “EMO PUZZ”",
+        accent: "#DE5C56",
+        blocks: [
+          `Qua phần trình bày của nhóm 11, em khá ấn tượng với ý tưởng xây dựng website <strong>“Emo Puzz”</strong> như một không gian cộng đồng dành cho những người muốn chia sẻ và khám phá cảm xúc của mình.`,
+          `Về hình thức, em thích cách nhóm kết hợp tông màu đỏ trầm, hồng gỗ và trắng kem, tạo nên một giao diện vừa nổi bật vừa gần gũi, giống như một trang tạp chí vậy. Các khu vực chức năng được phân chia rõ ràng, kết hợp với hình ảnh minh họa sinh động, giúp người dùng dễ dàng lựa chọn không gian phù hợp với nhu cầu của mình.`,
+          { figs: [
+            { img: "./assets/pitch/nhom-11-1.webp", w: 1402, h: 724 },
+            { img: "./assets/pitch/nhom-11-2.webp", w: 1434, h: 844 }
+          ], caption: "Giao diện chính của website." },
+          `Về nội dung, em đánh giá cao việc nhóm kết hợp giữa chia sẻ cá nhân, kết nối cộng đồng và viết nhật ký trong cùng một nền tảng. Mỗi người có thể lựa chọn cách bộc lộ cảm xúc phù hợp với bản thân, thay vì nhất thiết phải chia sẻ với người khác. Em cũng thích ý tưởng xây dựng các nhóm cộng đồng theo từng chủ đề, bởi đôi khi việc nhận ra mình không phải là người duy nhất trải qua một cảm xúc nào đó cũng mang lại sự an ủi. Qua dự án, em nhận thấy rằng việc tạo ra một không gian cởi mở, tôn trọng sự khác biệt trong cảm xúc là điều rất cần thiết, đặc biệt đối với sinh viên trong cuộc sống hiện nay.`
+        ]
       }
     ]
   },
@@ -686,7 +691,6 @@ window.REFLECTION_DATA = {
      8. FINAL REFLECTION (long-form)
      ------------------------------------------------------------------ */
   finalReflection: {
-    banner: "./assets/inspo-4.png",
     kicker: "Phần 2 · Final Reflection",
     title: "Từ hiểu mình, đến thương người, rồi chảy như một dòng sông.",
     intro: `Khi bước vào lớp học, em hi vọng sẽ học được điều gì đó để trở nên tinh tế và nắm được mọi "bí mật" trong giao tiếp. Em từng nghĩ mình đã khá biết cách ăn nói, người xung quanh cũng nói vậy, và em hiếm khi làm phật lòng ai. Nhưng học cùng cô Kim Dung và các bạn, em nhận ra còn rất nhiều điều mình cần khám phá. Môn học không chỉ giúp em hiểu mình, mà còn hiểu người hơn.`,

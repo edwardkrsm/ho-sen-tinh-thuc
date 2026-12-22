@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hồ sen tỉnh thức. · Nhật ký phản tư FLF1010</title>
-<meta name="description" content="Nhật ký phản tư học phần Trí tuệ Cảm xúc & Giao tiếp Xã hội (FLF1010): mười tuần chiêm nghiệm, ba mươi ngày biết ơn và bài tổng kết cuối khoá.">
+<meta name="description" content="Nhật ký phản tư học phần Trí tuệ Cảm xúc & Giao tiếp Xã hội (FLF1010): mười tuần chiêm nghiệm, ba mươi ngày biết ơn, Final Pitch của 11 nhóm và bài tổng kết cuối khoá.">
 <meta name="theme-color" content="#F6EFE8">
 <meta property="og:title" content="Hồ sen tỉnh thức. · Nhật ký phản tư FLF1010">
-<meta property="og:description" content="Mười tuần chiêm nghiệm, ba mươi ngày biết ơn và bài tổng kết cuối khoá.">
+<meta property="og:description" content="Mười tuần chiêm nghiệm, ba mươi ngày biết ơn, Final Pitch của 11 nhóm và bài tổng kết cuối khoá.">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://edwardkrsm.github.io/ho-sen-tinh-thuc/assets/scene/dawn.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 10c7 9 8 19 0 32-8-13-7-23 0-32z' fill='%23E89EB0'/%3E%3Cpath d='M32 42c-11-2-19-10-21-21 11 0 19 7 21 21zm0 0c11-2 19-10 21-21-11 0-19 7-21 21z' fill='%23F4C3CF'/%3E%3Cpath d='M12 50c9 4 31 4 40 0' stroke='%232F6B6C' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,26 +24,17 @@
 <canvas id="ambient" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<!-- Bộ gradient và bộ lọc màu nước dùng chung cho mọi đoá sen SVG -->
+<!-- Gradient dùng cho đoá sen 30 cánh -->
 <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
   <defs>
-    <linearGradient id="pBack" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F6C6D1"/><stop offset=".55" stop-color="#E592A8"/><stop offset="1" stop-color="#C9637F"/></linearGradient>
     <linearGradient id="pMid" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF1EE"/><stop offset=".5" stop-color="#F7C2CE"/><stop offset="1" stop-color="#E07D98"/></linearGradient>
-    <linearGradient id="pFront" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBF6"/><stop offset=".6" stop-color="#FBDDE3"/><stop offset="1" stop-color="#EE9EB2"/></linearGradient>
     <radialGradient id="pPod" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#F6E3A6"/><stop offset="1" stop-color="#C9A24A"/></radialGradient>
     <radialGradient id="pPad" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#BFD3A0"/><stop offset=".7" stop-color="#8EAF78"/><stop offset="1" stop-color="#6E9566"/></radialGradient>
-    <linearGradient id="pFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="gr1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8A0B2"/><stop offset=".55" stop-color="#FAD7DC"/><stop offset="1" stop-color="#FFF1EE"/></linearGradient>
     <linearGradient id="gr2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B9587A"/><stop offset=".6" stop-color="#EFAEBE"/><stop offset="1" stop-color="#FBD3DA"/></linearGradient>
     <linearGradient id="gr3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#9C3F63"/><stop offset=".65" stop-color="#E28FA6"/><stop offset="1" stop-color="#F5B9C6"/></linearGradient>
     <linearGradient id="gr4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7E2E52"/><stop offset=".68" stop-color="#D0718D"/><stop offset="1" stop-color="#EE9FB3"/></linearGradient>
     <linearGradient id="grLit" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C9637F"/><stop offset=".55" stop-color="#F3B98F"/><stop offset="1" stop-color="#FFE9B0"/></linearGradient>
-    <mask id="reflMask" maskContentUnits="userSpaceOnUse"><rect x="-200" y="0" width="400" height="120" fill="url(#pFade)"/></mask>
-    <filter id="wc" x="-20%" y="-20%" width="140%" height="140%">
-      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation=".35"/>
-    </filter>
   </defs>
 </svg>
 
@@ -70,48 +62,43 @@
 
 <main id="main">
 
-<!-- ============================ HỒI I · BÌNH MINH ============================ -->
-<section class="act act-dawn hero" id="top" data-act="dawn" aria-labelledby="heroTitle">
-  <div class="hero-paint" aria-hidden="true">
-    <img class="inspo inspo-hero" id="inspoHero" alt="" decoding="async">
-    <span class="mist m1"></span><span class="mist m2"></span><span class="mist m3"></span>
-  </div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
+
+<!-- ============================ HỒI I · BÌNH MINH: mặt hồ, rồi chìm xuống nước ============================ -->
+<section class="hero" id="top" data-act="dawn" aria-labelledby="heroTitle">
+  <div class="hero-stage" id="heroStage">
+    <div class="scene" aria-hidden="true"><img class="still" src="./assets/scene/dawn.webp" alt="" fetchpriority="high"><canvas id="heroScene"></canvas></div>
+    <div class="wrap hero-copy" id="heroCopy">
       <h1 class="hero-title" id="heroTitle"></h1>
-      <p class="hero-course" id="heroCourse"></p>
-      <p class="hero-lead" id="heroLead"></p>
-      <div class="hero-actions">
-        <a class="btn btn-ink" href="#hanh-trinh" id="heroCta"></a>
-        <a class="btn btn-line" href="#final">Đọc bài tổng kết</a>
+      <div class="hero-text">
+        <p class="hero-course" id="heroCourse"></p>
+        <p class="hero-lead" id="heroLead"></p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#hanh-trinh" id="heroCta"></a>
+          <a class="btn btn-line" href="#final">Đọc bài tổng kết</a>
+        </div>
+        <div class="author" id="heroAuthor"></div>
       </div>
-      <div class="author" id="heroAuthor"></div>
     </div>
-    <figure class="hero-lotus" aria-hidden="true">
-      <div class="halo"></div>
-      <div class="ripples"><i></i><i></i><i></i></div>
-      <div class="lotus-holder" id="heroLotus"></div>
-      <svg class="butterfly" viewBox="-20 -14 40 28"><g class="wings"><path d="M0 0C-4-10-18-14-17-4-16 3-6 4 0 0Z" fill="#F4B9C7"/><path d="M0 0C4-10 18-14 17-4 16 3 6 4 0 0Z" fill="#F7CBD5"/><path d="M0 1C-3 6-11 11-12 5-12 2-5 1 0 1Z" fill="#EFA6B8"/><path d="M0 1C3 6 11 11 12 5 12 2 5 1 0 1Z" fill="#F3B3C3"/></g><path d="M0-5V6" stroke="#8C5A66" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <blockquote class="hero-quote">Khi mặt nước đủ tĩnh, cả bầu trời sẽ tự soi bóng xuống.</blockquote>
-    </figure>
+    <blockquote class="hero-quote">Khi mặt nước đủ tĩnh, cả bầu trời sẽ tự soi bóng xuống.</blockquote>
   </div>
-  <a class="scroll-hint" href="#khong-gian" aria-label="Cuộn xuống phần giới thiệu"><span></span></a>
 </section>
 
-<section class="act act-dawn concept" id="khong-gian" data-act="dawn" aria-labelledby="conceptTitle">
-  <div class="wrap concept-grid">
+<!-- mục lục của bản in -->
+<section class="print-only print-toc" id="printToc" aria-hidden="true"></section>
+
+<section class="act act-pond concept" id="khong-gian" data-act="pond" aria-labelledby="conceptTitle">
+  <div class="wrap">
     <div class="concept-copy">
       <h2 class="h2" id="conceptTitle"></h2>
       <div class="concept-text" id="conceptIntro"></div>
     </div>
-    <ol class="stem" id="stages"></ol>
+    <ol class="rise" id="stages"></ol>
   </div>
 </section>
 
 <!-- ============================ HỒI II · HỒ NGỌC ============================ -->
 <section class="act act-pond journey" id="hanh-trinh" data-act="pond" aria-labelledby="journeyTitle">
   <div class="pond-paint" aria-hidden="true">
-    <img class="inspo inspo-pond" id="inspoPond" alt="" decoding="async" loading="lazy">
     <div class="shimmer"><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="wrap">
@@ -134,10 +121,12 @@
   </div>
 </section>
 
+<!-- bản in: toàn bộ 10 tuần (chỉ hiện khi In / Lưu PDF) -->
+<section class="print-only" id="printWeeks" aria-hidden="true"></section>
+
 <!-- ============================ HỒI III · HỒ ĐÈN ============================ -->
 <section class="act act-lantern gratitude" id="biet-on" data-act="lantern" aria-labelledby="grTitle">
   <div class="lantern-paint" aria-hidden="true">
-    <img class="inspo inspo-lantern" id="inspoLantern" alt="" decoding="async" loading="lazy">
     <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
   </div>
   <div class="wrap">
@@ -175,32 +164,38 @@
   </div>
 </section>
 
-<!-- ============================ FINAL PITCH · RA BIỂN LỚN ============================ -->
+<!-- ============================ FINAL PITCH · ĐÊM HOA ĐĂNG ============================ -->
 <section class="act act-lantern pitch" id="final-pitch" data-act="lantern" aria-labelledby="pitchTitle">
-  <div class="wrap">
-    <h2 class="h2" id="pitchTitle"></h2>
-    <p class="lede" id="pitchIntro"></p>
-    <ol class="pt-row" id="pitchRow"></ol>
-    <p class="pt-hint" id="pitchHint"></p>
-    <div id="pitchBody"></div>
+  <div class="pitch-stage" id="pitchStage">
+    <div class="scene" aria-hidden="true"><img class="still" src="./assets/scene/night.webp" alt="" loading="lazy"><canvas id="pitchScene"></canvas></div>
+    <header class="wrap pitch-head">
+      <h2 class="h2" id="pitchTitle"></h2>
+      <p class="pitch-sub" id="pitchHeading"></p>
+      <p class="lede" id="pitchIntro"></p>
+    </header>
+    <!-- 11 hoa đăng, mỗi đoá một nhóm: bấm để tới bài của nhóm đó -->
+    <ol class="lamps" id="lamps" aria-label="11 hoa đăng, mỗi đoá một nhóm"></ol>
   </div>
+  <div class="wrap">
+    <div class="tabs-row pitch-tools">
+      <p class="count" id="pitchCount" aria-live="polite"></p>
+      <button class="link-toggle" type="button" id="pitchAll" aria-pressed="false">Mở tất cả</button>
+    </div>
+    <ol class="pitch-list" id="pitchList"></ol>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
 </section>
-
-<!-- bản in: toàn bộ 10 tuần (chỉ hiện khi In / Lưu PDF) -->
-<section class="print-only" id="printWeeks" aria-hidden="true"></section>
 
 <!-- ============================ HỒI IV · NẮNG MAI ============================ -->
 <section class="act act-sun final" id="final" data-act="sun" aria-labelledby="finalTitle">
-  <div class="sun-paint" aria-hidden="true"><span class="sun"></span><span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span></div>
+  <header class="final-stage" id="finalStage">
+    <div class="scene" aria-hidden="true"><img class="still" src="./assets/scene/sun.webp" alt="" loading="lazy"><canvas id="finalScene"></canvas></div>
+    <div class="wrap final-head">
+      <h2 class="h2" id="finalTitle"></h2>
+      <p class="final-kicker" id="finalKicker"></p>
+    </div>
+  </header>
   <div class="wrap">
-    <header class="final-banner" id="finalBanner">
-      <img class="inspo inspo-final" id="inspoFinal" alt="" decoding="async" loading="lazy">
-      <div class="final-bloom" id="finalBloom" aria-hidden="true"></div>
-      <div class="final-head">
-        <p class="final-kicker" id="finalKicker"></p>
-        <h2 class="h2" id="finalTitle"></h2>
-      </div>
-    </header>
     <div class="final-grid">
       <nav class="toc" aria-label="Mục lục bài tổng kết">
         <div class="toc-lotus" id="tocLotus" aria-hidden="true"></div>
@@ -222,6 +217,7 @@
       <a class="btn btn-line" href="#top">Trở lên đầu trang</a>
       <button class="btn btn-ink" type="button" id="printBtn">In / Lưu bản PDF</button>
     </div>
+    <nav class="site-toc" id="siteToc" aria-label="Mục lục toàn trang"></nav>
     <div class="foot-meta"><span id="footMeta1"></span><span id="footMeta2"></span></div>
   </div>
 </footer>
@@ -233,20 +229,32 @@
     <div class="b-stage" aria-hidden="true">
       <span class="b-halo"></span>
       <span class="b-ring r1"></span><span class="b-ring r2"></span><span class="b-ring r3"></span>
-      <div class="lotus-holder" id="bLotus"></div>
+      <canvas id="bScene"></canvas><div class="b-frame" id="bLotus"></div>
     </div>
     <p class="b-phase" id="bPhase" aria-live="polite">Sẵn sàng</p>
     <p class="b-count" id="bCount"></p>
     <ol class="b-steps" aria-label="Nhịp thở">
-      <li data-step="0"><b>4</b> hít vào</li>
-      <li data-step="1"><b>4</b> giữ</li>
-      <li data-step="2"><b>6</b> thở ra</li>
+      <li data-step="0"><b>4</b> Hít vào</li>
+      <li data-step="1"><b>4</b> Giữ</li>
+      <li data-step="2"><b>6</b> Thở ra</li>
     </ol>
     <p class="b-cycles" id="bCycles"></p>
   </div>
 </div>
 
+<!-- ============================ XEM ẢNH LỚN ============================ -->
+<dialog class="lightbox" id="lightbox" aria-label="Xem ảnh lớn">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <div class="lb-bar">
+    <button type="button" class="icon-btn" id="lbPrev" aria-label="Ảnh trước"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <span id="lbCount" aria-live="polite"></span>
+    <button type="button" class="icon-btn" id="lbNext" aria-label="Ảnh sau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg></button>
+  </div>
+  <button type="button" class="icon-btn lb-close" id="lbClose" aria-label="Đóng (ESC)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</dialog>
+
 <script src="./data.js"></script>
+<script src="./scene.js"></script>
 <script src="./vendor/gsap.min.js" defer></script>
 <script src="./vendor/ScrollTrigger.min.js" defer></script>
 <script src="./app.js" defer></script>
